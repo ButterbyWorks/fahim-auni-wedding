@@ -114,6 +114,25 @@ html.module-invalid #module-fallback {
         .cover-child.anim-ready{animation-play-state:running}
         .cover-d1{animation-delay:.05s}.cover-d2{animation-delay:.2s}.cover-d3{animation-delay:.38s}.cover-d4{animation-delay:.55s}
         .pulse-glow{animation:pulse-gold 2s infinite}
+
+        /* RSVP button attention pulse */
+        @keyframes rsvp-attention{
+            0%,100%{
+                transform:scale(1);
+                box-shadow:0 0 20px rgba(201,168,76,.3);
+            }
+            50%{
+                transform:scale(1.055);
+                box-shadow:0 0 30px rgba(201,168,76,.55);
+            }
+        }
+        #btn-rsvp{
+            animation:rsvp-attention 2s ease-in-out infinite;
+            transform-origin:center;
+        }
+        @media (prefers-reduced-motion:reduce){
+            #btn-rsvp{animation:none;}
+        }
         .float-anim{animation:float 3s ease-in-out infinite}
 
         .scroll-fade{opacity:0;transform:translateY(32px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
